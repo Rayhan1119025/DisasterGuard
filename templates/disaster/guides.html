@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Safety Guides | DisasterGuard{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">PREPARE BEFORE IT HAPPENS</span><h1>Disaster safety guidelines</h1><p class="mb-0">Practical information organised into before, during and after phases.</p></div></section>
+<section class="container py-4"><form method="get" class="d-flex gap-2 mb-4" style="max-width:460px"><select name="type" class="form-select"><option value="">All disaster types</option>{% for value,label in disaster_types %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-dark">Filter</button></form><div class="row g-3">{% for guide in guides %}<div class="col-md-6 col-lg-4"><article class="guide-card h-100"><div class="d-flex gap-2 align-items-center mb-3"><span class="phase-badge phase-{{ guide.phase }}">{{ guide.get_phase_display }}</span><span class="small text-muted">{{ guide.get_disaster_type_display }}</span></div><h5>{{ guide.title }}</h5><p class="mb-0">{{ guide.content }}</p></article></div>{% empty %}<div class="col-12"><div class="empty-state">No safety guides have been published yet.</div></div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Disaster Alerts | DisasterGuard{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">REAL-TIME INFORMATION</span><h1>Disaster alerts</h1><p class="mb-0">Review active warnings published in the DisasterGuard system.</p></div></section>
+<section class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><form method="get" class="d-flex gap-2"><select name="severity" class="form-select"><option value="">All severity levels</option>{% for value,label in severities %}<option value="{{ value }}" {% if selected_severity == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-dark">Filter</button></form><div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-sm btn-outline-primary" id="enable-alert-notifications">Enable notifications</button><span class="small text-muted" id="alert-refresh-status">Auto-refresh enabled · every 2 seconds</span></div></div>
+  <div id="alert-list" class="row g-3">{% for alert in alerts %}<div class="col-md-6"><article class="card alert-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><span class="severity severity-{{ alert.severity }}">{{ alert.get_severity_display }}</span><span class="small text-muted">{{ alert.created_at|date:'d M Y, H:i' }}</span></div><h4 class="mt-3">{{ alert.title }}</h4><div class="small text-muted mb-2">{{ alert.get_disaster_type_display }} · {{ alert.area }}</div><p>{{ alert.description }}</p>{% if alert.source %}<div class="small text-muted">Source: {{ alert.source }}</div>{% endif %}</div></article></div>{% empty %}<div class="col-12"><div class="empty-state">There are currently no active alerts.</div></div>{% endfor %}</div>
+</section>
+{% endblock %}
+{% block extra_scripts %}<script>window.DISASTERGUARD_ALERTS_API = "{% url 'api_alerts' %}";</script><script src="{% static 'js/alerts.js' %}"></script>{% endblock %}

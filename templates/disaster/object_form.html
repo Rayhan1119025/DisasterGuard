@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} | DisasterGuard{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">ADMINISTRATION</span><h1>{{ heading }}</h1><p class="mb-0">Enter accurate information and verify map coordinates before publishing.</p></div></section>
+<section class="container py-4"><div class="row justify-content-center"><div class="col-lg-8"><div class="panel-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="d-flex gap-2 mt-4"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a></div></form></div></div></div></section>
+{% endblock %}

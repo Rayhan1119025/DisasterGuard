@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: disasterguard
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate && gunicorn config.wsgi:application
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: disasterguard-db
+          property: connectionString
+      - key: OPENWEATHER_API_KEY
+        sync: false
+
+databases:
+  - name: disasterguard-db
+    plan: free

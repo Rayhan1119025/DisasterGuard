@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Interactive Risk Map | DisasterGuard{% endblock %}
+{% block extra_head %}<style>#disaster-map{height:570px;border-radius:18px;z-index:1}.map-legend{display:flex;gap:16px;flex-wrap:wrap}.legend-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}</style>{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">LEAFLET + OPENSTREETMAP</span><h1>Interactive risk map</h1><p class="mb-0">Explore active disaster alerts, risk zones and safe shelters.</p></div></section>
+<section class="container py-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div class="map-legend"><span><i class="legend-dot" style="background:#dc3545"></i>Disaster alert</span><span><i class="legend-dot" style="background:#f0ad4e"></i>Risk zone</span><span><i class="legend-dot" style="background:#198754"></i>Safe shelter</span></div><button class="btn btn-outline-primary" id="locate-me">◎ Locate me</button></div><div id="disaster-map" class="shadow-sm"></div><p class="small text-muted mt-3">Map markers are based on records entered into this project. They are not an official evacuation map. Verify routes and shelter availability with local authorities.</p></section>
+{% endblock %}
+{% block extra_scripts %}<script>window.DISASTERGUARD_MAP_API = "{% url 'api_map_data' %}";</script><script src="{% static 'js/map.js' %}"></script>{% endblock %}

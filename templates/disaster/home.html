@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DisasterGuard | Preparedness & Emergency Response{% endblock %}
+{% block extra_scripts %}<script>window.DISASTERGUARD_WEATHER_API = "{% url 'api_weather' %}";</script><script src="{% static 'js/weather.js' %}"></script>{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container py-5 py-lg-6">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="eyebrow"><span class="pulse-dot"></span> SMART DISASTER PREPAREDNESS PLATFORM</span>
+        <h1 class="display-4 fw-bold mt-3">Be prepared.<br><span class="text-warning">Stay informed.</span> Stay safe.</h1>
+        <p class="lead text-white-75 mt-3 mb-4">Get disaster alerts, find nearby safe shelters, explore risk zones and share your GPS location through an emergency SOS request.</p>
+        <div class="d-flex flex-wrap gap-2"><a class="btn btn-warning btn-lg" href="{% url 'alerts' %}">View latest alerts</a><a class="btn btn-outline-light btn-lg" href="{% url 'map' %}">Explore risk map</a></div>
+        <p class="small text-white-50 mt-3 mb-0">For emergencies, contact the appropriate official emergency services. This academic demo is not a dispatch service.</p>
+      </div>
+      <div class="col-lg-5"><div class="hero-panel"><div class="d-flex justify-content-between align-items-center"><span class="small text-uppercase fw-semibold">Community safety overview</span><span class="live-pill">LIVE FEED</span></div><div class="hero-panel-number">{{ active_alert_count }}</div><div class="text-white-75">Active alerts in the system</div><div class="row g-2 mt-3"><div class="col-6"><div class="hero-mini"><div class="mini-icon">⌖</div><strong>{{ shelter_count }}</strong><span>Safe shelters</span></div></div><div class="col-6"><div class="hero-mini"><div class="mini-icon">◉</div><strong>{{ risk_zone_count }}</strong><span>Risk zones</span></div></div></div><a href="{% url 'sos' %}" class="btn btn-danger w-100 mt-3 py-3 fw-bold">✚ &nbsp; SEND EMERGENCY SOS</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="container pt-4">
+  <div class="weather-card d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div><span class="eyebrow text-primary">LOCAL WEATHER</span><h4 class="fw-bold mt-1 mb-1">Check current weather conditions</h4><p class="text-muted mb-0 small">Uses your browser location and OpenWeatherMap when an API key is configured.</p><div id="weather-result" class="small mt-2" aria-live="polite">Weather has not been requested.</div></div>
+    <button class="btn btn-outline-primary" id="get-weather">◎ Get weather near me</button>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="section-heading"><div><span class="eyebrow text-primary">STAY INFORMED</span><h2 class="fw-bold mt-1">Latest disaster alerts</h2></div><a href="{% url 'alerts' %}" class="text-decoration-none fw-semibold">All alerts →</a></div>
+  <div class="row g-3">{% for alert in latest_alerts %}<div class="col-md-6 col-lg-3"><article class="card alert-card h-100"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><span class="severity severity-{{ alert.severity }}">{{ alert.get_severity_display }}</span><span class="small text-muted">{{ alert.created_at|date:'d M, H:i' }}</span></div><h5 class="mt-3">{{ alert.title }}</h5><p class="small text-muted mb-2">{{ alert.get_disaster_type_display }} · {{ alert.area }}</p><p class="small mb-0">{{ alert.description|truncatechars:105 }}</p></div></article></div>{% empty %}<div class="col-12"><div class="empty-state">No alerts have been published yet. An administrator can add demo alerts from the dashboard.</div></div>{% endfor %}</div>
+</section>
+<section class="bg-light py-5"><div class="container"><div class="section-heading"><div><span class="eyebrow text-primary">CORE SERVICES</span><h2 class="fw-bold mt-1">Everything in one place</h2></div></div><div class="row g-3"><div class="col-md-4"><a class="feature-card" href="{% url 'map' %}"><span class="feature-icon">⌖</span><h5>Interactive risk map</h5><p>View risk zones, alert locations and safe shelters on one map.</p></a></div><div class="col-md-4"><a class="feature-card" href="{% url 'shelters' %}"><span class="feature-icon">⌂</span><h5>Find safe shelters</h5><p>Check shelter capacity, availability, contact and directions.</p></a></div><div class="col-md-4"><a class="feature-card" href="{% url 'guides' %}"><span class="feature-icon">✓</span><h5>Safety guidelines</h5><p>Learn what to do before, during and after different disasters.</p></a></div></div></div></section>
+{% endblock %}
